@@ -1,0 +1,332 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>M Portfolio </title>  <style>
+    :root{
+      --bg: #2a0d3a; /* dark purple */
+      --muted: #bfa6e0;
+      --accent: #8b5cf6;
+      --glass: rgba(255,255,255,0.06);
+      --card: rgba(255,255,255,0.03);
+      --glass-2: rgba(255,255,255,0.04);
+      --white: #ffffff;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:var(--muted);background:var(--bg);}
+
+    /* Page layout */
+    header{position:fixed;top:0;left:0;right:0;z-index:40;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(6px);}
+    .brand{display:flex;gap:10px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#6d28d9,#4c1d95);display:grid;place-items:center;color:white;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,0.35)}
+    nav{display:flex;gap:18px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px}
+    nav a:hover{background:var(--glass)}
+    .cta{background:linear-gradient(90deg,var(--accent),#5b21b6);padding:8px 14px;border-radius:10px;color:white;text-decoration:none}
+
+    /* Mobile nav */
+    .menu-btn{display:none;border:0;background:transparent;color:var(--muted);font-size:22px}
+    @media(max-width:900px){nav{display:none}.menu-btn{display:inline-flex}}
+
+    main{padding-top:96px}
+
+    /* Hero */
+    .hero{min-height:78vh;display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center;padding:56px 6vw}
+    @media(max-width:1000px){.hero{grid-template-columns:1fr;padding:36px 4vw}.hero-right{order:-1}}
+
+    .hero-left h1{font-size:44px;line-height:1.02;color:var(--white);margin:0 0 12px}
+    .hero-left p{margin:0 0 18px;color:var(--muted);max-width:60ch}
+    .hero-actions{display:flex;gap:12px;margin-top:10px}
+
+    /* Animated blob background for hero */
+    .hero-canvas{position:relative;height:100%;}
+    .blobs{position:absolute;inset:0;z-index:0;filter:blur(36px);opacity:0.9}
+    .blob{position:absolute;border-radius:50%;mix-blend-mode:screen;opacity:0.95}
+    .blob.b1{width:380px;height:380px;background:radial-gradient(circle at 30% 30%, rgba(139,92,246,0.95), rgba(53,24,82,0.85));left:-60px;top:-40px;animation:move1 8s ease-in-out infinite}
+    .blob.b2{width:280px;height:280px;background:radial-gradient(circle at 30% 30%, rgba(139,92,246,0.45), rgba(99,102,241,0.15));right:-40px;top:60px;animation:move2 10s ease-in-out infinite}
+    .blob.b3{width:500px;height:500px;background:radial-gradient(circle at 65% 40%, rgba(88,28,135,0.65), rgba(24,6,44,0.05));left:20%;bottom:-120px;animation:move3 12s ease-in-out infinite}
+
+    @keyframes move1{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(8deg)}100%{transform:translateY(0) rotate(0)}}
+    @keyframes move2{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(-30px) translateX(12px)}100%{transform:translateY(0) translateX(0)}}
+    @keyframes move3{0%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(22px) rotate(3deg)}100%{transform:translateY(0) rotate(-6deg)}}
+
+    .card-hero{position:relative;z-index:2;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:24px;border-radius:16px;box-shadow:0 12px 40px rgba(4,4,6,0.5);backdrop-filter:blur(6px)}
+
+    /* Animated female character container (SVG animation) */
+    .character-wrap{display:grid;place-items:center;height:100%}
+    .character-svg{width:320px;height:420px}
+
+    /* Sections */
+    section{padding:64px 6vw}
+    .container{max-width:1200px;margin:0 auto}
+
+    /* About */
+    .about{display:grid;grid-template-columns:340px 1fr;gap:32px;align-items:center}
+    .about .bio{color:var(--muted)}
+    .about .photo-card{background:var(--card);padding:18px;border-radius:16px;display:grid;place-items:center}
+
+/* Work gallery */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .project{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);}
+    .project h4{color:var(--white);margin:6px 0}
+    .project p{font-size:14px;color:var(--muted)}
+    .project a{display:inline-block;margin-top:10px;text-decoration:none;padding:8px 10px;border-radius:8px;background:var(--glass-2);}
+
+    /* Contact */
+    .contact-wrap{display:grid;grid-template-columns:1fr 380px;gap:22px}
+    .form-control{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--white)}
+    button[type=submit]{padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),#4c1d95);color:white}
+
+    /* Footer */
+    footer{padding:28px 6vw;text-align:center;color:var(--muted)}
+
+    /* small tweaks */
+    .tag{font-size:12px;padding:6px 8px;background:rgba(255,255,255,0.03);border-radius:999px;display:inline-block}
+    .shadow-sm{box-shadow:0 6px 18px rgba(2,2,6,0.45)}
+
+  </style></head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">M</div>
+      <div style="line-height:1"><div style="color:var(--white);font-weight:700">My Portfolio</div><small style="color:var(--muted)"></small></div>
+    </div><nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#work">My Work</a>
+  <a href="#contact">Contact</a>
+  <a class="cta" href="#contact">Hire me</a>
+</nav>
+
+<button class="menu-btn" aria-label="menu">☰</button>
+
+  </header>  <main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-left">
+        <div class="card-hero">
+          <h1>I'M Melunay <span style="color:var(--accent)"></span></h1>
+          <p>I'm a creative developer who builds engaging websites . I combine thoughtful design with crisp, modern front-end development.</p><div class="hero-actions">
+        <a class="cta" href="#work">See my work</a>
+        <a href="#contact" style="padding:8px 12px;border-radius:10px;background:transparent;color:var(--muted);text-decoration:none;border:1px solid rgba(255,255,255,0.04)">Contact</a>
+      </div>
+    </div>
+
+    <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+      <div class="tag">Freelance</div>
+      <div class="tag">UI / Frontend</div>
+      <div class="tag">Addis Ababa</div>
+    </div>
+  </div>
+
+  <!-- Right column: animated blobs + female character -->
+  <div class="hero-right hero-canvas">
+    <div class="blobs" aria-hidden>
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+
+    <div class="character-wrap">
+      <!-- Simple SVG female character with gentle floating animation -->
+      <svg class="character-svg" viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+        <defs>
+          <linearGradient id="g-hair" x1="0" x2="1">
+            <stop offset="0" stop-color="#7c3aed"/>
+            <stop offset="1" stop-color="#4c1d95"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Body card background -->
+        <rect x="8" y="30" width="304" height="360" rx="20" fill="rgba(255,255,255,0.02)"/>
+
+        <!-- Hair -->
+        <g transform="translate(100,60)">
+          <ellipse cx="60" cy="56" rx="84" ry="78" fill="url(#g-hair)">
+            <animate attributeName="ry" values="78;82;78" dur="4s" repeatCount="indefinite"/>
+            <animateTransform attributeName="transform" type="translate" values="0 0;0 6;0 0" dur="4s" repeatCount="indefinite"/>
+          </ellipse>
+        </g>
+
+<!-- Face -->
+        <g transform="translate(100,72)">
+          <circle cx="60" cy="78" r="36" fill="#ffd6bf" />
+          <!-- eyes -->
+          <circle cx="46" cy="74" r="4" fill="#3b2a5a" />
+          <circle cx="74" cy="74" r="4" fill="#3b2a5a" />
+          <!-- smile -->
+          <path d="M48 90 Q60 100 72 90" stroke="#6a3b83" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- Torso & clothes -->
+        <g transform="translate(86,140)">
+          <rect x="0" y="0" rx="12" ry="12" width="148" height="160" fill="#6d28d9" opacity="0.95">
+            <animate attributeName="y" values="0;-6;0" dur="5s" repeatCount="indefinite"/>
+          </rect>
+
+          <!-- decorative pattern -->
+          <path d="M10 40 Q74 10 136 40" stroke="#a78bfa" stroke-width="3" fill="none" opacity="0.9"/>
+        </g>
+
+        <!-- floating shadow -->
+        <ellipse cx="160" cy="330" rx="68" ry="14" fill="rgba(0,0,0,0.25)">
+          <animate attributeName="rx" values="68;74;68" dur="4s" repeatCount="indefinite"/>
+        </ellipse>
+      </svg>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about">
+    <div class="photo-card shadow-sm">
+      <!-- Reuse the SVG character in a contained panel for about us -->
+      <svg class="character-svg" viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+        <defs>
+          <linearGradient id="g2" x1="0" x2="1">
+            <stop offset="0" stop-color="#7c3aed"/>
+            <stop offset="1" stop-color="#4c1d95"/>
+          </linearGradient>
+        </defs>
+        <rect x="6" y="6" width="308" height="408" rx="12" fill="rgba(255,255,255,0.015)"/>
+        <g transform="translate(60,40)">
+          <ellipse cx="100" cy="76" rx="78" ry="68" fill="url(#g2)"></ellipse>
+          <circle cx="100" cy="120" r="36" fill="#ffd6bf" />
+          <rect x="56" y="156" width="88" height="100" rx="14" fill="#6d28d9"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="bio">
+      <h2 style="color:var(--white);margin-top:0">About me</h2>
+      <p>I’m a front-end developer . I build thoughtful websites that focus on accessibility, performance and memorable user experiences. Currently based in Addis Ababa, Ethiopia.</p>
+
+      <p><strong>Skills:</strong> HTML, CSS, JavaScript.</p>
+      <p><strong>Why work with me?</strong> </p>
+
+      <div style="margin-top:12px">
+        <a href="#work" class="tag">See projects</a>
+        <a href="#contact" class="tag">Get in touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="container">
+    <h2 style="color:var(--white);margin-top:0">My Work</h2>
+    <p style="margin-top:6px;color:var(--muted)">A small selection of projects — click to open example sites (demo links).</p>
+
+    <div class="grid" style="margin-top:18px">
+      <!-- Calendar website -->
+      <article class="project">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <h4>Calendar Pro — Scheduling app</h4>
+            <p>A responsive calendar app with event creation, reminders and drag & drop scheduling.</p>
+          </div>
+          <div style="font-size:12px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.02)">Web</div>
+        </div>
+        <a href="https://example.com/calendar-demo" target="_blank" rel="noopener">Open demo</a>
+      </article>
+
+      <!-- Ethiopia Hotel -->
+      <article class="project">
+        <h4>Blue Nile Hotel — Ethiopia hotel booking</h4>
+        <p>Hotel listing & booking flow tailored for Ethiopian travel, local currency support and integrated map locations.</p>
+        <a href="https://example.com/ethiopia-hotel" target="_blank" rel="noopener">Open demo</a>
+      </article>
+
+<!-- Clothing shopping -->
+      <article class="project">
+        <h4>Kebe Clothing — Shopping website</h4>
+        <p>Clothing e‑commerce prototype focused on clean product browsing, quick checkout and mobile-first UX.</p>
+        <a href="https://example.com/clothing-shop" target="_blank" rel="noopener">Open demo</a>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container contact-wrap">
+    <div>
+      <h2 style="color:var(--white);margin-top:0">Contact</h2>
+      <p style="color:var(--muted)">Want to work together? Send a message or find me in Addis Ababa.</p>
+
+      <form id="contactForm" novalidate>
+        <div class="form-control">
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Your name" required />
+        </div>
+
+        <div class="form-control">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-control">
+          <label for="message">Message</label>
+          <textarea id="message" rows="6" placeholder="Tell me about your project..." required></textarea>
+        </div>
+
+        <button type="submit">Send message</button>
+        <p id="formStatus" style="margin-top:10px;font-size:14px;color:var(--muted)"></p>
+      </form>
+    </div>
+
+    <!-- Map: Addis Ababa -->
+    <div style="border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03)">
+      <!-- Google Maps iframe centered on Addis Ababa coordinates -->
+      <iframe
+        title="Addis Ababa map"
+        width="100%" height="380" frameborder="0" style="border:0"
+        src="https://www.google.com/maps?q=8.9806,38.7578&z=12&output=embed"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+  </main>  <footer>
+    <div class="container">Made with ♥ in Addis Ababa • <small style="color:var(--muted)">© 2025 Yoseph</small></div>
+  </footer>  <script>
+    // Simple interactive behaviors: mobile nav toggle & form handling
+    document.querySelector('.menu-btn').addEventListener('click', function(){
+      const nav = document.querySelector('nav');
+      if(nav.style.display === 'flex') nav.style.display = '';
+      else nav.style.display = 'flex';
+    });
+
+    // Contact form validation + fake submit
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name  !email  !message){
+        status.textContent = 'Please fill all fields.';
+        return;
+      }
+      status.textContent = 'Sending...';
+
+      // Simulate network send (demo-only). Replace with real endpoint.
+      setTimeout(()=>{
+        status.textContent = 'Message sent — I will reply soon. Thank you!';
+        form.reset();
+      }, 900);
+    });
+
+  </script></body>
+</html>
